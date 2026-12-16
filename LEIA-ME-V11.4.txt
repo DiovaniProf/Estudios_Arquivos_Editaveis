@@ -1,0 +1,15 @@
+BIBLIOTECA DIGITAL IMERSIVA — V11.4
+Art Universe · Gallery Premium (universo 07)
+
+Pré-requisito: V11.3 aplicada ao repositório.
+1. Substitua index.html e themes.js na raiz do GitHub.
+2. Adicione art-gallery-v114.css na mesma raiz.
+3. Mantenha todos os demais arquivos e as imagens 01.jpg a 15.jpg.
+4. Não substitua gems-links.js; os links locais e publicados são preservados.
+5. Recarregue a página após a publicação (Ctrl+F5).
+
+A camada CSS só atua quando data-theme="art" está ativo. As outras 14 paletas e a imagem 07.jpg permanecem inalteradas. As fontes Manrope e Playfair Display são carregadas pelo Google Fonts, com alternativas locais caso a rede não esteja disponível.
+
+Teste isolado em Chromium: 12 cartões com cores únicas, 12 janelas VER+ e seus 5 menus, 2 opções do Estúdio, campos marfim no Autoral, troca para Wonder World Alive e layout móvel de 390px. Nenhum erro JavaScript não tratado. O teste usou HTML/CSS/JS locais em documento isolado, sem acesso a IndexedDB ou bibliotecas externas; publicação real, persistência e PDFs não foram testados.
+
+Não foram adicionadas funções de galeria de exemplos: o index.html V11.3 disponível contém apenas os cinco menus informativos dos Gems, sem o botão de exemplos. Esta atualização é estética.

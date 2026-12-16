@@ -1,0 +1,12 @@
+BIBLIOTECA DIGITAL IMERSIVA — V11.5 | Capas proporcionais
+Base recuperada: V11.4 Art Gallery, com arquivos anteriores cumulativos.
+
+1. Copie cover-layout-v115.css e mathematical-infinity-cover.svg para a raiz do GitHub.
+2. Se o seu index.html é o da V11.4, substitua-o pelo incluído.
+   Se já fez alterações no index.html, NÃO o substitua: adicione esta linha no final das folhas de estilo dentro do <head>:
+   <link rel="stylesheet" href="cover-layout-v115.css?v=11.5">
+   Deixe-a após todos os CSS temáticos para assegurar a precedência da correção.
+3. Faça commit e recarregue a página com Ctrl+F5.
+
+A atualização limita a prévia de acordo com cada proporção, preserva a imagem com object-fit:contain e mantém as dimensões da galeria. O PDF e o IndexedDB não são alterados.
+A marca Mathematical Infinity é uma reconstrução vetorial baseada na captura. Aparece nas capas automáticas apenas com o universo math ativo, substituindo a estrela; não é gravada no PDF nem inserida em capas personalizadas. Outros universos permanecem inalterados.

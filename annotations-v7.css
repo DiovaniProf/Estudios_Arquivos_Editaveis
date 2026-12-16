@@ -1,0 +1,41 @@
+/* V7 — Central flutuante, estilos temáticos e camada de marcações. */
+#reader .v7-tools{position:fixed;top:86px;left:50%;transform:translateX(-50%);z-index:145;width:min(820px,calc(100vw - 22px));max-width:none;max-height:calc(100dvh - 100px);overflow:auto;display:block;padding:12px;color:var(--text);background:var(--panel);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px #0005;font-size:13px;line-height:1.35;}
+#reader .v7-tools button,#reader .v7-tools select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:32px;}
+#reader .v7-tools button:hover:not(:disabled){border-color:var(--accent);background:var(--panel2);}
+#reader .v7-tools button:focus-visible,#reader .v7-tools select:focus-visible,#reader .v7-tools input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#reader .v7-toolhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+#reader .v7-toolhead strong{font-size:14px;}
+#reader .v7-spacer{flex:1;}
+#reader #v7Drag{cursor:grab;touch-action:none;font-size:20px;line-height:1;padding:4px 10px;}
+#reader #v7Drag:active{cursor:grabbing;}
+#reader .v7-toolbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 12px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px;}
+#reader .v7-toolbody label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;font-weight:600;gap:4px;}
+#reader .v7-toolbody select,#reader .v7-toolbody input[type=range]{width:100%;min-width:0;}
+#reader .v7-toolbody input[type=color]{height:30px;width:48px;padding:2px;background:var(--bg);border:1px solid var(--line);border-radius:6px;cursor:pointer;}
+#reader .v7-colors{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+#reader .v7-swatches{display:flex;gap:4px;flex-wrap:wrap;width:100%;}
+#reader .v7-swatches button{width:21px;height:21px;min-height:21px;padding:0;border-radius:50%;background:var(--swatch);border:1px solid #87909d;}
+#reader .v7-swatches button:hover,#reader .v7-swatches button[aria-pressed=true]{background:var(--swatch);outline:2px solid var(--accent);outline-offset:1px;}
+#reader .v7-actions{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1;}
+#reader #v7MarkStatus{grid-column:1/-1;color:var(--muted);font-size:12px;}
+#reader .v7-tools.v7-collapsed .v7-toolbody{display:none;}
+#reader .annotation-overlay .v7-mark{opacity:1;mix-blend-mode:normal;outline:none;box-sizing:border-box;pointer-events:none;}
+#reader.highlight-active .annotation-frame{touch-action:none;}
+#reader.highlight-active .annotation-overlay .v7-mark:not(.preview){pointer-events:auto;}
+#reader.highlight-active .annotation-overlay .v7-mark.preview{pointer-events:none;}
+#reader.highlight-active[data-mark-tool=select] .annotation-overlay{cursor:default;}
+#reader.highlight-active[data-mark-tool=select] .v7-mark{cursor:move;}
+#reader.highlight-active[data-mark-tool=erase] .annotation-overlay,#reader.highlight-active[data-mark-tool=erase] .v7-mark{cursor:not-allowed;}
+#reader .v7-selected{outline:2px dashed #168be5!important;outline-offset:3px;}
+#reader .v7-resize{position:absolute;right:-5px;bottom:-5px;width:12px;height:12px;background:#fff;border:2px solid #168be5;border-radius:2px;cursor:nwse-resize;pointer-events:auto;}
+#reader:fullscreen .v7-tools{top:78px;}
+@media(max-width:650px){#reader .v7-tools{top:104px;max-height:calc(100dvh - 115px)}#reader .v7-toolbody{grid-template-columns:repeat(2,minmax(0,1fr))}#reader .v7-toolhead strong{flex:1}#reader .v7-spacer{display:none}}
+#reader .v7-tools.v7-collapsed{width:max-content;max-width:calc(100vw - 22px)}
+#reader .v7-tools.v7-collapsed .v7-spacer{display:none}
+
+/* V10.0 — contextual text actions and eight resizing handles. */
+#reader .v100-text-preview{outline:2px dashed #168be5!important;background:#168be520!important}
+#reader .v100-resize{position:absolute;width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid #168be5;background:#fff;border-radius:2px;z-index:4;pointer-events:auto}
+#reader .v100-text-menu{position:absolute;z-index:160;display:flex;flex-direction:column;gap:5px;padding:12px;min-width:230px;max-width:calc(100% - 8px);max-height:calc(100% - 8px);overflow:auto;background:var(--panel,#14283e);color:var(--text,#fff);border:1px solid var(--accent,#c5a572);border-radius:12px;box-shadow:0 12px 35px #0008}
+#reader .v100-text-menu strong{font-size:14px;padding:5px 2px}#reader .v100-text-menu button{color:inherit;background:color-mix(in srgb,var(--panel,#14283e) 75%,var(--accent,#c5a572) 25%);border:1px solid #ffffff25;border-radius:6px;padding:8px 10px;text-align:left;font-size:13px;cursor:pointer}#reader .v100-text-menu button:disabled{opacity:.45;cursor:not-allowed}#reader .v100-text-menu button:hover:not(:disabled){border-color:var(--accent,#c5a572)}#reader .v100-locked{cursor:default!important}
+#reader.v78-hide-controls .v100-text-menu{display:none!important}

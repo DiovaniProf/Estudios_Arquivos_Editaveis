@@ -1,0 +1,2 @@
+V15.1 — consolidação dos arquivos disponíveis e remoção dos rótulos de público.
+ATENÇÃO: faltam os originais 01.jpg a 15.jpg, tool-identity.js e estacao-v76.css. Preserve esses arquivos do repositório existente. Não é uma instalação independente completa. Dependências CDN requerem internet.

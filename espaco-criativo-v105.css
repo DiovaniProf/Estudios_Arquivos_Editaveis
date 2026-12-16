@@ -1,0 +1,30 @@
+/* V10.5 — uma imagem original por universo, sem distorção. */
+html.bdi-app-open .site-bg{position:fixed;inset:0;z-index:0;background-image:var(--theme-image);background-size:contain;background-repeat:no-repeat;background-position:center;opacity:var(--image-opacity);filter:blur(var(--image-blur));pointer-events:none;}
+html.bdi-app-open[data-image-mode=immersive] .site-bg{background-image:var(--theme-image);background-size:cover;}
+html.bdi-app-open[data-image-mode=focus] .site-bg{display:none;}
+html.bdi-app-open .shell{position:relative;z-index:1;}
+html:not(.bdi-app-open) .site-bg{display:none;}
+/* V10.6 — portal com imagens inteiras e cartões uniformes. */
+.universe-picture{aspect-ratio:16 / 9;flex:none;}
+.universe-picture img,.room-catalog-panoramic .room-catalog-card img{width:100%;height:100%;object-fit:contain;object-position:center;}
+.room-catalog-panoramic .room-catalog-card img{height:auto;aspect-ratio:16 / 9;}
+.universe-card,.universe-card[data-theme-choice="wonder"],.universe-card.last-selected,.universe-card:hover,.universe-card:focus-visible{background:#152132;border:1px solid #35445a;}
+.universe-card:hover img,.universe-card:focus-visible img{transform:none;}
+.universe-card .universe-caption{border:1px solid transparent;border-radius:0 0 15px 15px;background:#152132;transition:border-color .18s,box-shadow .18s;}
+.universe-card:hover .universe-caption,.universe-card:focus-visible .universe-caption{border-color:var(--card-hover-border);box-shadow:inset 0 0 9px color-mix(in srgb,var(--card-hover-border) 22%,transparent);}
+.universe-card .universe-caption h2{color:#00D9FF;text-shadow:0 0 8px #00D9FF25;}
+.universe-card .universe-audience,.universe-card[data-theme-choice="wonder"] .universe-audience{color:var(--card-hover-border);}
+.universe-card .universe-enter,.universe-card[data-theme-choice="wonder"] .universe-enter{background:transparent;border-color:var(--card-hover-border);color:var(--card-hover-border);}
+.universe-card .universe-caption p,.universe-card[data-theme-choice="wonder"] .universe-caption p{color:#c0cbd8;}
+/* A panorâmica só é ativada no menu Estética, usando o mesmo JPG. Sem deformação. */
+html.bdi-app-open[data-image-mode=panoramic] .site-bg{inset:auto 0;top:50%;height:min(100dvh,calc(100vw / 3.6));transform:translateY(-50%);background-size:cover;background-position:center 30%;}
+/* Sem segunda imagem opaca no cabeçalho: o fundo fica parado durante a rolagem. */
+html.bdi-app-open .v6-hero{background:color-mix(in srgb,var(--panel) 18%,transparent);}
+html.bdi-app-open .v6-hero:before{display:none;}
+html.bdi-app-open .v6-hero:after{background:linear-gradient(90deg,#07111fe8 0%,#07111fa8 46%,transparent 100%);}
+html.bdi-app-open[data-image-mode=focus] .v6-hero{background:var(--panel);}
+html.bdi-app-open .topbar{background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:0 0 12px 12px;padding-inline:12px;}
+html.bdi-app-open :is(.view-heading,.section-top,.editorial-group-title){background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:10px;padding-inline:12px;}
+html.bdi-app-open .reader:not(.reading-night):not(.v6-focus){background:transparent;}
+html.bdi-app-open .reader:not(.reading-night):not(.v6-focus) .reader-main{background:color-mix(in srgb,var(--bg) 25%,transparent);}
+#opacityHelp{display:block;color:var(--muted);font-size:12px;margin:0 0 10px;}

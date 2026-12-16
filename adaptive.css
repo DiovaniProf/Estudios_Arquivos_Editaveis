@@ -1,0 +1,48 @@
+/* V6.1 — dimensions calculated from original page ratios, no crop or stretch. */
+.reader.adaptive-fit .book, .reader:fullscreen.adaptive-fit .book {
+  width:var(--fit-width,100%);height:var(--fit-height,100%);aspect-ratio:auto;max-height:none;max-width:none;
+}
+.reader.adaptive-fit .paper-left {width:auto;flex:var(--left-ratio,1) 1 0;min-width:0}
+.reader.adaptive-fit .paper-right {width:auto;flex:var(--right-ratio,1) 1 0;min-width:0}
+.reader.adaptive-fit.single-page .paper-left,.reader.adaptive-fit.adaptive-last .paper-right{display:none}
+.reader.adaptive-fit.single-page .paper-right,.reader.adaptive-fit.adaptive-last .paper-left{flex:1;width:100%;border-radius:4px}
+.reader.adaptive-fit.adaptive-last .book-spine{display:none}
+.reader.adaptive-fit .book-spine{left:calc(100% * var(--left-ratio) / (var(--left-ratio) + var(--right-ratio)) - 5px)}
+.reader.adaptive-fit.adaptive-landscape .book-spine{width:4px;left:calc(50% - 2px);filter:none;opacity:.55}
+.reader.adaptive-fit .paper-content{min-width:0;min-height:0}
+.reader.adaptive-fit .annotation-frame{max-width:100%;max-height:100%}
+.reader.adaptive-fit.adaptive-landscape .paper,.reader.adaptive-fit.adaptive-landscape .paper-right,.reader.adaptive-fit.adaptive-landscape .paper-left{border-radius:0;box-shadow:none}
+.reader.adaptive-fit.adaptive-landscape .reader-main{padding:0;gap:0}
+.reader.adaptive-fit.adaptive-landscape .page-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:21;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.reader.adaptive-fit.adaptive-landscape .page-arrow.prev{left:5px}.reader.adaptive-fit.adaptive-landscape .page-arrow.next{right:5px}
+.reader:fullscreen.adaptive-fit:not(.notes-open):not(.highlight-active) .reader-main{position:absolute;inset:0;padding:0;gap:0}
+.reader:fullscreen.adaptive-fit:not(.notes-open):not(.highlight-active) .page-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:21}
+.reader:fullscreen.adaptive-fit:not(.notes-open):not(.highlight-active) .page-arrow.prev{left:5px}.reader:fullscreen.adaptive-fit:not(.notes-open):not(.highlight-active) .page-arrow.next{right:5px}
+.reader:fullscreen.adaptive-fit .reader-header,.reader:fullscreen.adaptive-fit .reader-footer,.reader:fullscreen.adaptive-fit .page-arrow{transition:opacity .2s}
+.reader:fullscreen.adaptive-fit.adaptive-controls-hidden .reader-header,.reader:fullscreen.adaptive-fit.adaptive-controls-hidden .reader-footer,.reader:fullscreen.adaptive-fit.adaptive-controls-hidden .page-arrow{opacity:0;pointer-events:none}
+.reader:fullscreen.adaptive-fit.notes-open .reader-main,.reader:fullscreen.adaptive-fit.highlight-active .reader-main{padding-top:80px;padding-bottom:65px}
+@media(max-width:680px){#pageLayoutBtn{display:none}}
+
+/* V7.8 — o botão fica fora das barras ocultáveis; não depende do mouse. */
+#v78FullscreenControls{display:none}
+#reader:fullscreen #v78FullscreenControls:not([hidden]){display:inline-flex;position:absolute;top:8px;left:8px;z-index:120;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;font-size:11px;font-weight:800;letter-spacing:.035em;white-space:nowrap;color:var(--text,#fff);background:var(--panel,#14283e);border:1px solid var(--accent,#e7bd65);border-radius:8px;box-shadow:0 2px 8px #0005}
+#reader:fullscreen:not(.v78-hide-controls) .reader-header{padding-left:155px;min-height:52px}
+#reader:fullscreen.v78-hide-controls .reader-header,#reader:fullscreen.v78-hide-controls .reader-footer,#reader:fullscreen.v78-hide-controls .page-arrow,#reader:fullscreen.v78-hide-controls #highlightTools{display:none!important}
+#reader:fullscreen.v78-hide-controls .reader-main{inset:0!important;padding:0!important;gap:0!important}
+#reader:fullscreen.v78-hide-controls .extra-pages{padding-top:45px!important;padding-bottom:0!important}
+@media(max-width:680px){#reader:fullscreen:not(.v78-hide-controls) .reader-header{padding-left:7px;padding-top:49px}#reader:fullscreen #v78FullscreenControls:not([hidden]){font-size:10px;min-height:30px}}
+
+/* V10.0 — physical page dimensions and reachable scroll origins. */
+#reader .book-workspace,#reader:fullscreen .book-workspace{overflow:auto;align-items:flex-start;justify-content:flex-start;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:var(--accent,#c5a572) var(--panel,#15283b)}
+#reader.adaptive-fit .book,#reader:fullscreen.adaptive-fit .book{transform:none;flex:none;margin:auto;max-width:none;max-height:none;filter:none}
+#reader .book-workspace:focus-visible{outline:2px solid var(--accent,#c5a572);outline-offset:-2px}
+#reader:fullscreen:not(.v78-hide-controls).adaptive-fit:not(.notes-open):not(.highlight-active) .reader-main{padding-top:58px;padding-bottom:58px}
+#reader:fullscreen.v78-hide-controls .book-workspace{scrollbar-gutter:auto}
+#reader .zoom-controls{flex-wrap:wrap;justify-content:flex-end}.v100-fit{white-space:nowrap}
+#reader .extra-pages.continuous{align-items:flex-start}#reader .extra-pages.continuous .scroll-page{flex:none;margin-inline:auto;max-width:none}
+@media(max-width:680px){#reader:fullscreen:not(.v78-hide-controls).adaptive-fit:not(.notes-open):not(.highlight-active) .reader-main{padding-top:105px;padding-bottom:85px}}
+#reader .extra-pages.continuous .scroll-page{width:max-content;min-width:0}
+#reader .extra-pages.continuous .extra-canvas,#reader .extra-pages.continuous .annotation-frame{max-width:none;height:revert}
+#reader .extra-pages.continuous .annotation-frame{height:var(--v100-page-height)!important}
+#reader .extra-pages.continuous .annotation-frame canvas{max-width:none}
+#reader:not(.highlight-active) .book .annotation-frame{touch-action:pan-x pan-y}

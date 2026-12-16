@@ -1,0 +1,5 @@
+MULTIVERSE V13.2 — atualização incremental sobre V13.1
+Substitua os arquivos deste ZIP na raiz do repositório; preserve todos os demais, inclusive imagens desktop, dependências e gems-links.js. Não limpe os dados do navegador.
+O catálogo existente foi mantido. Oito opções vetoriais dinâmicas na prévia, seletores coloridos, categorias dos Gems, janela clara e etapas do estúdio revisados.
+Paletas funcionais incompletas: Green Future recuperada; Blue e Oxford parciais; demais usam as cores originais do universo com papéis derivados. Não são certificadas como as 30 paletas finais.
+Teste de navegador bloqueado pelo ambiente; validação estática apenas.

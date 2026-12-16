@@ -1,0 +1,71 @@
+/* V11.5 — capa proporcional, sem recorte, em todos os universos. */
+.preview-panel { min-width:0; }
+.preview-panel .preview-stage {
+  box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+  width:100%; min-width:0; min-height:420px; height:auto; padding:24px;
+  overflow:visible;
+}
+#previewCover.preview-cover[data-format] {
+  /* Limita a largura para que todas as capas caibam no mesmo palco 3D. */
+  box-sizing:border-box; width:min(100%,var(--cover-limit)); height:auto;
+  min-width:0; min-height:0; max-width:100%; max-height:none;
+  aspect-ratio:var(--cover-ratio); flex:0 0 auto; align-self:center;
+  border:0; padding:0; overflow:visible;
+  box-shadow:none;
+}
+#previewCover.preview-cover[data-format="A4"] {--cover-limit:240px;}
+#previewCover.preview-cover[data-format="2:3"] {--cover-limit:226px;}
+#previewCover.preview-cover[data-format="16:9"] {--cover-limit:400px;}
+#previewCover.preview-cover[data-format="9:16"] {--cover-limit:190px;}
+#previewCover .editorial-book-body {position:absolute; inset:0; width:100%; height:100%;}
+#previewCover .editorial-front {inset:0; width:100%; height:100%; padding:0; overflow:hidden;}
+#previewCover .editorial-front > img,
+#gallery .book-card .book-cover > img {
+  display:block; box-sizing:border-box; width:100%; height:100%;
+  max-width:100%; max-height:100%; object-fit:contain; object-position:center;
+  margin:0; padding:0;
+}
+#gallery .book-card .book-cover {
+  box-sizing:border-box; width:100%; height:auto; min-height:0; max-height:none;
+  aspect-ratio:var(--cover-ratio,9/16); overflow:hidden;
+}
+#gallery .book-card .cover-btn {width:100%; min-width:0;}
+/* A marca geométrica só substitui a estrela das capas automáticas de Math.
+   Capas enviadas pelo usuário ficam intactas. A marca acompanha o tema ativo. */
+:root[data-theme="math"] #previewCover .cover-placeholder,
+:root[data-theme="math"] #gallery .book-cover .default-cover {
+  background:linear-gradient(145deg,#FCFAF0,#ECE7D9); color:#182940;
+  font-family:inherit; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:5%; padding:10%; overflow:hidden;
+}
+:root[data-theme="math"] #previewCover .cover-placeholder::before,
+:root[data-theme="math"] #previewCover .cover-placeholder::after {border-color:#CBA74E;}
+:root[data-theme="math"] #gallery .book-cover .default-cover {
+  box-sizing:border-box; width:90%; height:90%; margin:5%; border:1px solid #CBA74E;
+  padding:5%;
+}
+:root[data-theme="math"] #previewCover .cover-placeholder > span,
+:root[data-theme="math"] #gallery .default-cover > .cover-glyph {
+  display:block; flex:0 0 auto; width:62%; max-width:136px; height:auto;
+  max-height:38%; aspect-ratio:1; font-size:0; line-height:0;
+  color:transparent; background:url('mathematical-infinity-cover.svg') center / contain no-repeat;
+}
+:root[data-theme="math"] #previewCover[data-format="16:9"] .cover-placeholder > span,
+:root[data-theme="math"] #gallery .book-card[data-format="16:9"] .default-cover > .cover-glyph {
+  width:26%; max-height:43%;
+}
+:root[data-theme="math"] #previewCover .cover-placeholder :is(b,small),
+:root[data-theme="math"] #gallery .default-cover :is(strong,small) {
+  color:#182940; max-width:100%; overflow-wrap:anywhere; letter-spacing:.045em;
+}
+:root[data-theme="math"] #gallery .default-cover strong {
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+@media(max-width:680px) {
+  .preview-panel .preview-stage {min-height:350px; padding:20px;}
+  #previewCover.preview-cover[data-format="A4"] {--cover-limit:195px;}
+  #previewCover.preview-cover[data-format="2:3"] {--cover-limit:185px;}
+  #previewCover.preview-cover[data-format="16:9"] {--cover-limit:320px;}
+  #previewCover.preview-cover[data-format="9:16"] {--cover-limit:155px;}
+}

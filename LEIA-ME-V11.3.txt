@@ -1,0 +1,13 @@
+BIBLIOTECA DIGITAL IMERSIVA V11.3 — WONDER WORLD ALIVE / CREATIVE PREMIUM
+Atualização incremental sobre V11.2.
+Na raiz do GitHub, substitua index.html, themes.js e estudio-ia-v110.js.
+Adicione wonder-creative-v113.css, já referenciado em index.html.
+Não substitua gems-links.js, as imagens 01.jpg–15.jpg ou os demais arquivos.
+A nova camada visual é exclusiva do tema wonder (05). Preserva as quatro cores oficiais,
+adiciona superfícies claras e tinta azul profunda, e distingue os 12 Gems por cor de borda,
+ícone, botão VER + e janela informativa. Mantém as preferências de modo de imagem,
+transparência e desfoque, sem alterar acervo nem imagem da sala.
+Validação isolada: sintaxe JS, 12 cartões, 12 janelas, cinco menus por janela, cor individual,
+contraste das 12 combinações de texto sobre tom claro (>=4,5:1), largura de 390 px em Chromium.
+Navegação simulada. A publicação, importação de PDF e auditoria completa de acessibilidade
+não foram testadas.

@@ -1,0 +1,53 @@
+/* V10.1 — agrupamento editorial e prévia de capa dura com faces contínuas. */
+.library-area .filters{grid-template-columns:minmax(180px,1fr) minmax(145px,205px) minmax(155px,205px) minmax(130px,175px)}
+#gallery.gallery{display:flex;flex-direction:column;gap:28px}
+.editorial-group{min-width:0}
+.editorial-group-title{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--text,#eaf3ff);font-size:clamp(16px,1.4vw,21px);font-weight:700}
+.editorial-group-title::after{content:'';height:1px;flex:1;background:var(--line,#31516a)}
+.editorial-grid{display:grid;grid-template-columns:repeat(var(--columns,4),minmax(0,1fr));gap:clamp(12px,1.2vw,24px);align-items:stretch}
+#gallery .book-card{display:flex;flex-direction:column;gap:0;min-width:0}
+#gallery .book-card.landscape{grid-column:auto}
+#gallery .book-card .book-cover{aspect-ratio:var(--cover-ratio,9/16);max-height:none;width:100%}
+#gallery .book-card .card-actions{margin-top:auto}
+#gallery .book-card .card-title{overflow-wrap:anywhere}
+#gallery .book-cover img{object-fit:contain}
+.ratio-icon.ratio-a4{aspect-ratio:210/297!important;width:23px!important;height:auto!important}
+.ratio-icon.ratio-editorial{aspect-ratio:2/3!important;width:23px!important;height:auto!important}
+/* The preview is a single 3D object. Every face shares one coordinate system.
+   Covers extend beyond the inset text block; board edges meet at the corners. */
+.preview-panel .preview-stage{min-height:420px;padding:26px 22px;overflow:visible;perspective:1100px;perspective-origin:50% 50%}
+#previewCover.preview-cover{--depth:20px;--half-depth:10px;--board:2px;--inset:3px;--cover-ratio:210 / 297;position:relative;flex:none;width:min(280px,86%);aspect-ratio:var(--cover-ratio);height:auto;overflow:visible;border:0;border-radius:0;box-shadow:none;background:none;transform:none;transform-style:preserve-3d}
+#previewCover.preview-cover[data-format="9:16"]{width:min(236px,76%)}
+#previewCover.preview-cover[data-format="16:9"]{width:min(420px,90%)}
+.editorial-book-body{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-7deg) rotateY(-13deg);isolation:auto}
+.editorial-face,.editorial-front{position:absolute;box-sizing:border-box;backface-visibility:hidden}
+.editorial-front,.editorial-back{inset:0;background:linear-gradient(145deg,var(--panel2,#20435c),var(--bg,#10283e));border:1px solid color-mix(in srgb,var(--accent,#6196b0) 45%,var(--panel,#18364d));border-radius:0}
+.editorial-front{transform:translateZ(var(--half-depth));overflow:hidden;box-shadow:inset 5px 0 7px #0003}
+.editorial-back{transform:translateZ(calc(-1 * var(--half-depth))) rotateY(180deg)}
+#previewCover .editorial-front img{display:block;width:100%;height:100%;object-fit:contain;background:var(--bg,#10283e)}
+#previewCover .cover-placeholder{width:100%;height:100%;box-sizing:border-box;border:0;position:relative;padding:12%;background:linear-gradient(145deg,var(--panel2,#20435c),var(--bg,#10283e));color:var(--text,#f6f1e7);font-family:Georgia,serif}
+#previewCover .cover-placeholder::before,#previewCover .cover-placeholder::after{content:'';position:absolute;inset:5% 5% 5% 9%;border:1px solid var(--accent,#c5a572);pointer-events:none}
+#previewCover .cover-placeholder::after{inset:7% 7% 7% 11%;opacity:.65}
+#previewCover .cover-placeholder b{font-size:clamp(16px,1.65vw,24px)}
+#previewCover .cover-placeholder span{font-size:clamp(26px,3vw,44px);color:var(--accent,#e5c589)}
+#previewCover .cover-placeholder small{font-size:clamp(8px,.72vw,11px)}
+.editorial-page-top,.editorial-page-bottom{left:var(--inset);width:calc(100% - 2 * var(--inset));height:calc(var(--depth) - 2 * var(--board));background:repeating-linear-gradient(0deg,#eee7d7 0px,#eee7d7 2px,#c7bda9 2px,#c7bda9 2.6px)}
+.editorial-page-top{top:calc(var(--inset) - (var(--depth) - 2 * var(--board))/2);transform:rotateX(90deg)}
+.editorial-page-bottom{bottom:calc(var(--inset) - (var(--depth) - 2 * var(--board))/2);transform:rotateX(-90deg)}
+.editorial-page-right{top:var(--inset);height:calc(100% - 2 * var(--inset));width:calc(var(--depth) - 2 * var(--board));right:calc(var(--inset) - (var(--depth) - 2 * var(--board))/2);transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#e5dcc8 0px,#e5dcc8 2px,#bdb19b 2px,#bdb19b 2.6px)}
+.editorial-spine{top:0;height:100%;width:var(--depth);left:calc(-1 * var(--half-depth));transform:rotateY(-90deg);background:linear-gradient(90deg,var(--bg,#10283e),var(--panel2,#20435c),var(--bg,#10283e))}
+.editorial-front-top,.editorial-back-top{top:calc(-1 * var(--board)/2);left:0;width:100%;height:var(--board);background:var(--panel2,#20435c)}
+.editorial-front-top{transform:translateZ(calc(var(--half-depth) - var(--board)/2)) rotateX(90deg)}
+.editorial-back-top{transform:translateZ(calc(-1 * var(--half-depth) + var(--board)/2)) rotateX(90deg)}
+.editorial-front-right,.editorial-back-right{right:calc(-1 * var(--board)/2);top:0;width:var(--board);height:100%;background:var(--panel2,#20435c)}
+.editorial-front-right{transform:translateZ(calc(var(--half-depth) - var(--board)/2)) rotateY(90deg)}
+.editorial-back-right{transform:translateZ(calc(-1 * var(--half-depth) + var(--board)/2)) rotateY(90deg)}
+@media(max-width:1000px){.library-area .filters{grid-template-columns:repeat(3,minmax(0,1fr))}.library-area .filters .search{grid-column:1/-1}.editorial-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.library-area .filters{grid-template-columns:1fr 1fr}.library-area .filters select{min-width:0}.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-panel .preview-stage{min-height:340px;padding:20px 16px}}
+@media(max-width:380px){.editorial-grid{grid-template-columns:1fr}.library-area .filters{grid-template-columns:1fr}}
+
+/* V10.2 — identificação didática dos formatos. */
+.ratio-option .ratio-description{line-height:1.35;font-weight:500}
+.ratio-option .ratio-dimensions{color:var(--text);opacity:.85;font-weight:700;font-size:12px}
+.ratio-icon.ratio-mobile{position:relative;width:20px!important;height:36px!important;border-radius:4px}
+.ratio-icon.ratio-mobile::before{content:'';position:absolute;left:30%;right:30%;height:2px;top:3px;border-radius:2px;background:currentColor}
